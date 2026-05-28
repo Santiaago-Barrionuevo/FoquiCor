@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Focos - FoquiCor</title>
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- HEADER -->
+    <div class="header">
+      <img src="img/logo.jpg" alt="FoquiCor Logo" class="logo">
+
+      <!-- BANNER -->
+      <div class="hero-banner">
+        <img src="img/banner.jpg" alt="Tienda FoquiCor">
+        <div class="hero-overlay">
+          <p>Sistema de gestión de stock e iluminación</p>
+        </div>
+      </div>
+
+      <!-- BOTÓN MODO NOCHE -->
+      <button class="theme-toggle" onclick="toggleTema()">🌙 Modo claro</button>
+    </div>
+
+    <!-- CARDS -->
+    <div class="main-grid">
+
+      <!-- Card Productos -->
+      <div class="card">
+        <img src="img/img-productos.jpg" alt="Productos" class="card-img">
+        <h2>Registrar Producto</h2>
+        <small>Agregá un nuevo foco al inventario</small>
+        <form id="form-producto">
+          <div class="field-group">
+            <div>
+              <label>ID Producto</label>
+              <input type="text" id="prod-id" placeholder="PROD-001" required>
+            </div>
+            <div>
+              <label>Nombre del Producto</label>
+              <input type="text" id="prod-nombre" placeholder="Foco LED 9W" required>
+            </div>
+            <div>
+              <label>Precio Unitario ($)</label>
+              <input type="number" id="prod-precio" placeholder="500" required>
+            </div>
+            <div>
+              <label>Stock Inicial</label>
+              <input type="number" id="prod-stock" placeholder="10" required>
+            </div>
+          </div>
+          <button type="submit">
+            <img src="img/icono-producto.png" alt="" class="btn-icon">
+            Guardar Producto
+          </button>
+        </form>
+      </div>
+
+      <!-- Card Ventas -->
+      <div class="card">
+        <img src="img/img-ventas.jpg" alt="Ventas" class="card-img">
+        <h2>Realizar Venta</h2>
+        <small>Procesá una venta del stock actual</small>
+        <form id="form-venta">
+          <div class="field-group">
+            <div>
+              <label>Seleccionar Producto</label>
+              <select id="venta-producto-id" required>
+                <option value="">-- Elige un producto --</option>
+              </select>
+            </div>
+            <div>
+              <label>Cantidad a comprar</label>
+              <input type="number" id="venta-cantidad" placeholder="2" min="1" required>
+            </div>
+          </div>
+          <button type="submit">
+            <img src="img/icono-venta.png" alt="" class="btn-icon">
+            Procesar Venta
+          </button>
+        </form>
+      </div>
+
+      <!-- Card Resumen -->
+      <div class="card">
+        <img src="img/img-reportes.png" alt="Reportes" class="card-img">
+        <h2>Resumen de Caja</h2>
+        <small>Totales acumulados del día</small>
+        <div class="totals-panel">
+          <div class="totals-item">
+            <span>Subtotal</span>
+            <strong>$<span id="res-subtotal">0.00</span></strong>
+          </div>
+          <div class="totals-item">
+            <span>Impuesto (21%)</span>
+            <strong>$<span id="res-impuesto">0.00</span></strong>
+          </div>
+          <div class="total-row">
+            <span>Total Facturado</span>
+            <span>$<span id="res-total">0.00</span></span>
+          </div>
+        </div>
+        <button id="btn-reporte" class="secondary">
+          <img src="img/icono-reporte.png" alt="" class="btn-icon">
+          Generar Reporte
+        </button>
+      </div>
+
+    </div>
+
+    <!-- CONSOLA -->
+    <h3 style="text-align:center; margin: 2rem 0 1rem; color: var(--muted);">🖥️ Salida del Sistema</h3>
+    <div class="console-panel" id="web-console">
+      <code>>> Sistema listo. Registra un producto para empezar...</code>
+    </div>
+
+  </div>
+
+  <script src="frontend.js"></script>
+  <script>
+    function toggleTema() {
+      document.body.classList.toggle('light-mode');
+      const btn = document.querySelector('.theme-toggle');
+      const esModoClaro = document.body.classList.contains('light-mode');
+      btn.textContent = esModoClaro ? '🌙 Modo oscuro' : '☀️ Modo claro';
+      localStorage.setItem('tema', esModoClaro ? 'light' : 'dark');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const temaGuardado = localStorage.getItem('tema');
+      if (temaGuardado === 'light') {
+        document.body.classList.add('light-mode');
+        document.querySelector('.theme-toggle').textContent = '🌙 Modo oscuro';
+      }
+    });
+  </script>
+</body>
+</html>
